@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APL drug-resistance case study — Dianitech / Fabricabio</title>
+  <meta name="description" content="Fabricabio validation of the Sánchez-Villanueva et al. 2025 APL retinoic-acid resistance model: RA-dose scenarios, EZH2 canonical vs non-canonical comparison, and stated uncertainty.">
+  <meta name="theme-color" content="#05060B">
+  <meta property="og:title" content="APL drug-resistance case study — Dianitech / Fabricabio">
+  <meta property="og:description" content="Validated logical-model results for retinoic-acid resistance in acute promyelocytic leukaemia, with exact published matches and honest caveats.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page-case">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="/">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="4.5" fill="none" stroke="#3DD6FF" stroke-width="1.5"/>
+          <ellipse cx="16" cy="16" rx="11.5" ry="4.6" fill="none" stroke="#8A5CFF" stroke-width="1.5" transform="rotate(-26 16 16)"/>
+          <circle cx="16" cy="16" r="1.7" fill="#FF8A3D"/>
+        </svg>
+        <span>Dianitech</span>
+      </a>
+      <nav id="site-nav" aria-label="Case study sections">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="/">Home</a></li>
+          <li><a class="nav-link" href="#summary"><span>01</span> Summary</a></li>
+          <li><a class="nav-link" href="#setup"><span>02</span> Setup</a></li>
+          <li><a class="nav-link" href="#results"><span>03</span> Results</a></li>
+          <li><a class="nav-link" href="#limits"><span>04</span> Limits</a></li>
+          <li><a class="nav-link" href="#pilot"><span>05</span> Pilot</a></li>
+          <li><a class="nav-link" href="#contact"><span>06</span> Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary nav-cta" data-slot="bookingUrl" data-slot-type="booking" href="https://calendly.com/dianikaream/new-meeting" target="_blank" rel="noopener">Book a call</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero hero-case" id="hero" aria-labelledby="hero-title">
+      <div class="orb" aria-hidden="true">
+        <div class="orb-glow"></div>
+        <div class="orb-spin">
+          <div class="orb-ring"></div>
+        </div>
+        <div class="orb-spin orb-spin-slow">
+          <div class="orb-ring orb-ring-b"></div>
+        </div>
+        <div class="orb-core"></div>
+      </div>
+      <div class="hero-content">
+        <div class="wrap">
+          <p class="eyebrow">Fabricabio · Oncology case study</p>
+          <h1 id="hero-title">APL drug resistance, ranked in silico.</h1>
+          <p class="lede">Fabricabio reproduced a published logical model of retinoic-acid resistance in acute promyelocytic leukaemia, then compared EZH2 interventions, single-mutant scans, and uncertainty on the resistant PLZF::RARA background.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" data-slot="bookingUrl" data-slot-type="booking" href="https://calendly.com/dianikaream/new-meeting" target="_blank" rel="noopener">Book a call</a>
+            <a class="btn btn-ghost" href="#results">Read the validated results</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="summary" aria-labelledby="summary-title">
+      <div class="wrap">
+        <div class="panel">
+          <p class="kicker"><span class="kicker-num">01</span> / Executive summary</p>
+          <h2 id="summary-title">What Fabricabio does for oncology resistance work</h2>
+          <hr class="rule">
+          <p>Fabricabio is a CAD-style multiscale simulation tool for genetic-engineering design, aimed primarily at cancer research. For oncology drug-resistance questions it imports a published Boolean or multivalued logical model, sets the genetic background and drug dose as explicit parameters, and runs attractor search, knock-outs, overexpression, and dose scenarios as graph nodes. Combination-therapy ranking here means comparing unperturbed disease, a canonical-only intervention, and a full target knockout on the same resistant background, then reading which condition still leaves a proliferative attractor.</p>
+          <p>This case study uses the Sánchez-Villanueva et al. 2025 model of acute promyelocytic leukaemia (APL) resistance to retinoic acid. PML::RARA disease is RA-sensitive at pharmacological dose. PLZF::RARA disease keeps a proliferative attractor even at RA = 2. The published conclusion is that canonical EZH2 inhibition leaves that resistance in place, while full EZH2 loss eliminates proliferation. Fabricabio reproduced that comparison, with the exact numbers and caveats below.</p>
+          <ul class="facts">
+            <li><span class="fact-label">Disease model</span> APL, RA resistance</li>
+            <li><span class="fact-label">Resistant background</span> PLZF::RARA</li>
+            <li><span class="fact-label">Headline comparison</span> EZH2 canonical vs KO</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="setup" aria-labelledby="setup-title">
+      <div class="wrap">
+        <p class="kicker"><span class="kicker-num">02</span> / Scientific setup and provenance</p>
+        <h2 id="setup-title">Published model, stored files, two fusion backgrounds</h2>
+        <hr class="rule">
+        <p>Sánchez-Villanueva JA, N'Guyen L, Poplineau M, Duprez E, Remy É, Thieffry D (2025). Predictive modelling of acute Promyelocytic leukaemia resistance to retinoic acid therapy. <em>Briefings in Bioinformatics</em> 26(1):bbaf002. DOI <a href="https://doi.org/10.1093/bib/bbaf002">10.1093/bib/bbaf002</a>. PMC11729720. Article license: CC BY-NC 4.0.</p>
+        <p>The model repository is the GINsim collection at <a href="https://ginsim.github.io/models/2024-mammal-promyelocytic-leukaemia/">ginsim.github.io/models/2024-mammal-promyelocytic-leukaemia</a>, Zenodo DOI <a href="https://doi.org/10.5281/ZENODO.10901795">10.5281/ZENODO.10901795</a>. Fabricabio stores the unmodified SBML-qual file <code>SanchezVillanueva_RA_APL_model_19Nov2024.sbml</code> (36 species, 33 transitions, 131 arcs) and the unmodified GINsim file <code>SanchezVillanueva_RA_APL_model_19Nov2024.zginml</code>.</p>
+        <p class="hash-list">SBML-qual SHA-256: <code>2ee58f4b9e01251e06f35b42eb89d0a7a9ea5d757512c56262572fb5ac20e233</code><br>GINsim SHA-256: <code>60e2e8477dfe8afa1df66cd195d004593079a8288ab553df66f30c2f99ea9707</code></p>
+        <ul class="card-grid">
+          <li class="card">
+            <h3>Inputs</h3>
+            <p><code>RA</code> is ternary: 0 = no RA, 1 = physiological RA, 2 = pharmacological RA. <code>PML_RARAg</code> and <code>PLZF_RARAg</code> are binary fusion flags.</p>
+          </li>
+          <li class="card">
+            <h3>PML::RARA</h3>
+            <p>At RA = 2 the published phenotype is differentiated only. This background is RA-sensitive at pharmacological dose.</p>
+          </li>
+          <li class="card">
+            <h3>PLZF::RARA</h3>
+            <p>At RA = 2 the published phenotypes are differentiated and proliferative. This background is RA-resistant, and it is the setting for the EZH2 comparison.</p>
+          </li>
+        </ul>
+        <p class="source-note">Primary numbers on this page come from <a href="https://github.com/dianikaream/fabricabio/blob/main/validation/m6_apl_logical.md">validation/m6_apl_logical.md</a> and <a href="https://github.com/dianikaream/fabricabio/blob/main/validation/m6_apl_logical.json">m6_apl_logical.json</a>, with provenance from <a href="https://github.com/dianikaream/fabricabio/blob/main/data/models/APL_PROVENANCE.md">data/models/APL_PROVENANCE.md</a> and the full CoLoMoTo cross-check in <a href="https://github.com/dianikaream/fabricabio/blob/main/validation/m6_colomoto_toolchain.md">validation/m6_colomoto_toolchain.md</a>.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <p class="kicker"><span class="kicker-num">03</span> / Key validated results</p>
+        <h2 id="results-title">Exact attractors, nine RA-dose scenarios, EZH2 ranking</h2>
+        <hr class="rule">
+
+        <h3 class="subhead">Global exact attractors</h3>
+        <p>Across all 12 input combinations, Fabricabio’s solver, a Python solver, and the published counts agree. No cyclic attractors were found. Backend for this table: <code>colomoto-mpbn-cmaboss</code>, total runtime 21.06 s on CPU.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Global fixed points and minimal trap spaces</caption>
+            <thead>
+              <tr>
+                <th scope="col">Variant</th>
+                <th scope="col">Fixed points (ours / Python / published)</th>
+                <th scope="col">Minimal trap spaces (ours / published)</th>
+                <th scope="col">Cyclic</th>
+                <th scope="col">Exact match</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>no_perturbation</code></th>
+                <td>21 / 21 / 21</td>
+                <td>21 / 21</td>
+                <td>False</td>
+                <td>YES</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ezh2_canonical_edgetic</code></th>
+                <td>21 / 21 / 21</td>
+                <td>21 / 21</td>
+                <td>False</td>
+                <td>YES</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ezh2_ko</code></th>
+                <td>12 / 12 / 12</td>
+                <td>12 / 12</td>
+                <td>False</td>
+                <td>YES</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subhead">Nine RA-dose scenarios</h3>
+        <p>Wild-type cells differentiate at physiological and pharmacological RA. PML::RARA still has a proliferative attractor at RA = 1 and differentiates fully at RA = 2. PLZF::RARA keeps a proliferative attractor at both RA = 1 and RA = 2. Every row matched the published fixed-point counts and phenotypes.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>RA-dose scenarios across genetic backgrounds</caption>
+            <thead>
+              <tr>
+                <th scope="col">Background</th>
+                <th scope="col">RA dose</th>
+                <th scope="col">FPs (ours / pub)</th>
+                <th scope="col">Phenotypes</th>
+                <th scope="col">P(Prolif)</th>
+                <th scope="col">P(Diff)</th>
+                <th scope="col">P(Arr)</th>
+                <th scope="col">Match</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">WT</th><td>0</td><td>2 / 2</td><td>arrested, proliferative</td><td>0.1528</td><td>0.0000</td><td>0.8472</td><td>YES</td></tr>
+              <tr><th scope="row">WT</th><td>1</td><td>1 / 1</td><td>differentiated</td><td>0.0000</td><td>1.0000</td><td>0.0000</td><td>YES</td></tr>
+              <tr><th scope="row">WT</th><td>2</td><td>1 / 1</td><td>differentiated</td><td>0.0000</td><td>1.0000</td><td>0.0000</td><td>YES</td></tr>
+              <tr><th scope="row">PML::RARA</th><td>0</td><td>2 / 2</td><td>arrested, proliferative</td><td>0.2533</td><td>0.0000</td><td>0.7467</td><td>YES</td></tr>
+              <tr><th scope="row">PML::RARA</th><td>1</td><td>2 / 2</td><td>differentiated, proliferative</td><td>0.1612</td><td>0.8388</td><td>0.0000</td><td>YES</td></tr>
+              <tr><th scope="row">PML::RARA</th><td>2</td><td>1 / 1</td><td>differentiated</td><td>0.0000</td><td>1.0000</td><td>0.0000</td><td>YES</td></tr>
+              <tr><th scope="row">PLZF::RARA</th><td>0</td><td>2 / 2</td><td>arrested, proliferative</td><td>0.2590</td><td>0.0000</td><td>0.7410</td><td>YES</td></tr>
+              <tr><th scope="row">PLZF::RARA</th><td>1</td><td>2 / 2</td><td>differentiated, proliferative</td><td>0.1258</td><td>0.8742</td><td>0.0000</td><td>YES</td></tr>
+              <tr><th scope="row">PLZF::RARA</th><td>2</td><td>2 / 2</td><td>differentiated, proliferative</td><td>0.1257</td><td>0.8743</td><td>0.0000</td><td>YES</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subhead">EZH2 canonical vs non-canonical, PLZF::RARA at RA = 2</h3>
+        <p>Matches published conclusion: YES. At PLZF::RARA RA = 2, unperturbed (21 global FPs, P(prolif) = 0.1258) and canonical-only EZH2:PRC2%0 (21 global FPs, P(prolif) = 0.1243) both retain the resistant proliferative attractor. Full EZH2 KO (12 global FPs, P(prolif) = 0.0000) eliminates proliferation completely, matching Sánchez-Villanueva et al. (2025). Canonical inhibition is labelled as mimicking GSK126; total EZH2 loss is labelled as mimicking MS1943.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>EZH2 comparison on PLZF::RARA</caption>
+            <thead>
+              <tr>
+                <th scope="col">Variant</th>
+                <th scope="col">RA</th>
+                <th scope="col">Global FPs</th>
+                <th scope="col">Scenario phenotypes</th>
+                <th scope="col">P(Prolif)</th>
+                <th scope="col">P(Diff)</th>
+                <th scope="col">Rate ensemble P(Prolif) mean ± std [95% CI]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">No perturbation</th><td>1</td><td>21</td><td>differentiated, proliferative</td><td>0.1258</td><td>0.8742</td><td>0.1205 ± 0.1471 [0.0019, 0.4586]</td></tr>
+              <tr><th scope="row">No perturbation</th><td>2</td><td>21</td><td>differentiated, proliferative</td><td>0.1258</td><td>0.8742</td><td>0.1606 ± 0.1699 [0.0192, 0.5163]</td></tr>
+              <tr><th scope="row">EZH2:PRC2%0 (canonical / GSK126)</th><td>1</td><td>21</td><td>differentiated, proliferative</td><td>0.1243</td><td>0.8757</td><td>0.1542 ± 0.1321 [0.0211, 0.4067]</td></tr>
+              <tr><th scope="row">EZH2:PRC2%0 (canonical / GSK126)</th><td>2</td><td>21</td><td>differentiated, proliferative</td><td>0.1243</td><td>0.8757</td><td>0.1197 ± 0.1244 [0.0071, 0.3624]</td></tr>
+              <tr><th scope="row">EZH2 KO (total loss / MS1943)</th><td>1</td><td>12</td><td>differentiated</td><td>0.0000</td><td>1.0000</td><td>0.0000 ± 0.0000 [0.0000, 0.0000]</td></tr>
+              <tr><th scope="row">EZH2 KO (total loss / MS1943)</th><td>2</td><td>12</td><td>differentiated</td><td>0.0000</td><td>1.0000</td><td>0.0000 ± 0.0001 [0.0000, 0.0003]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">A later full CoLoMoTo run on the unmodified <code>.zginml</code> file (GINsim → bioLQM → MaBoSS, 8.33 s) again matched published global attractors (21 / 21 / 12) and all 9 RA-dose scenarios. Stochastic CTMC at PLZF::RARA, RA = 2, 10,000 samples, max_time = 30, seed = 42: baseline P(prolif) = 0.1258 (published ~0.125); EZH2:PRC2%0 = 0.1236 (published ~0.125, persists); EZH2 KO = 0.0000 (published 0.000, eliminated).</p>
+
+        <h3 class="subhead">Single-mutant scan, PLZF::RARA, RA = 2</h3>
+        <p>29 published sensitivity nodes. MaBoSS baseline, 4,000 samples: P(prolif) = 0.1295, P(diff) = 0.8705 (published notebook baseline ≈ 0.125 / 0.875).</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Blocking perturbations versus the published lists</caption>
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">Ours</th>
+                <th scope="col">Published</th>
+                <th scope="col">Exact match</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Blocking differentiation</th>
+                <td>n = 4: E2F1 OE, PLZF_RARA OE, RARA KO, SPI1 KO</td>
+                <td>n = 3: PLZF_RARA OE, RARA KO, SPI1 KO</td>
+                <td>NO</td>
+              </tr>
+              <tr>
+                <th scope="row">Blocking proliferation</th>
+                <td>n = 11: CAK KO, CDKN1A OE, CDKN1B OE, CEBPAB OE, E2F1 KO, EZH2 KO, MYC KO, PLZF_RARA KO, RB1 OE, SPI1 OE, USP37 KO</td>
+                <td>n = 10: CAK KO, CDKN1A OE, CDKN1B OE, CEBPAB OE, E2F1 KO, EZH2 KO, MYC KO, PLZF_RARA KO, RB1 OE, USP37 KO</td>
+                <td>NO</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="caveat">
+          <h3>Honest caveat: 2 reporter-node hits</h3>
+          <p><code>E2F1</code> and <code>SPI1</code> are themselves the mutually exclusive phenotype output reporters (<code>E2F1=1, SPI1=0</code> proliferative vs <code>SPI1=1, E2F1=0</code> differentiated). Forcing <code>E2F1 OE</code> or <code>SPI1 OE</code> produces the co-active <code>E2F1 -- SPI1</code> state, which accounts for the 2 extra entries relative to the notebook’s Cell 30 list. All 3/3 published differentiation-blocking and 10/10 published proliferation-blocking perturbations are reproduced.</p>
+        </aside>
+
+        <h3 class="subhead">Model-choice uncertainty, PLZF::RARA, RA = 2</h3>
+        <ul class="plain-list">
+          <li>Update schemes: asynchronous/most-permissive fixed points = 2, synchronous fixed points = 2, synchronous cycles detected = False (agreement: True).</li>
+          <li>Rate perturbation ensemble: 24 draws, independent log10 σ = 0.5 on all 33 internal nodes. P(prolif) = <strong>0.1863 ± 0.2001</strong> (95% CI [0.0025, 0.6438]).</li>
+          <li>Two <code>UncertaintySignal</code>s attached to <code>Result.meta['uncertainty_signals']</code>. Those signals are marked uncalibrated.</li>
+        </ul>
+
+        <h3 class="subhead">Cross-scale ddG sweep</h3>
+        <p>A hypothetical destabilizing mutation in <code>EZH2</code> is propagated from ddG 0 to +8 kcal/mol (σ = 1.0 kcal/mol, ΔG_wt = −5.0 kcal/mol, T = 310.15 K) through the two-state Boltzmann folded fraction into EZH2 transition rates or knockout, on PLZF::RARA at RA = 2.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>EZH2 ddG sweep into APL phenotype</caption>
+            <thead>
+              <tr>
+                <th scope="col">EZH2 ddG (kcal/mol)</th>
+                <th scope="col">σ (kcal/mol)</th>
+                <th scope="col">Folded fraction (mean ± std)</th>
+                <th scope="col">P(Prolif) mean ± std</th>
+                <th scope="col">P(Prolif) 95% CI</th>
+                <th scope="col">P(Diff) mean</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">+0.0</th><td>1.0</td><td>0.9997 ± 0.0006</td><td>0.1279 ± 0.0004</td><td>[0.1275, 0.1287]</td><td>0.8721</td></tr>
+              <tr><th scope="row">+2.0</th><td>1.0</td><td>0.9858 ± 0.0151</td><td>0.1279 ± 0.0005</td><td>[0.1270, 0.1287]</td><td>0.8721</td></tr>
+              <tr><th scope="row">+4.0</th><td>1.0</td><td>0.7730 ± 0.1829</td><td>0.1280 ± 0.0009</td><td>[0.1263, 0.1292]</td><td>0.8720</td></tr>
+              <tr><th scope="row">+5.0</th><td>1.0</td><td>0.4964 ± 0.2677</td><td>0.1271 ± 0.0015</td><td>[0.1239, 0.1291]</td><td>0.8729</td></tr>
+              <tr><th scope="row">+6.0</th><td>1.0</td><td>0.2327 ± 0.2172</td><td>0.1246 ± 0.0027</td><td>[0.1210, 0.1284]</td><td>0.8754</td></tr>
+              <tr><th scope="row">+8.0</th><td>1.0</td><td>0.0191 ± 0.0326</td><td>0.0456 ± 0.0601</td><td>[0.0000, 0.1231]</td><td>0.9544</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>At +8 kcal/mol, P(prolif) falls to 0.0456 ± 0.0601. The mapping is a physically motivated bridge, not yet calibrated against measured EZH2 mutant degradation kinetics.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt reveal" id="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <p class="kicker"><span class="kicker-num">04</span> / Limitations</p>
+        <h2 id="limits-title">What these files do not claim</h2>
+        <hr class="rule">
+        <ul class="plain-list">
+          <li><strong>CoLoMoTo Java/NuSMV tools on the first validation box.</strong> <code>mpbn</code> (clingo ASP) and <code>cmaboss</code> (C++ MaBoSS) were installed and verified, reproducing all exact attractors, minimal trap spaces, EZH2 variants, and MaBoSS stochastic probabilities. Java (GINsim, bioLQM) and NuSMV (PyBoolNet exact basin-of-attraction commitment diagrams) were not installed on that Linux box. Toolchain status recorded there: biolqm = no, clingo = yes, cmaboss = yes, ginsim = no, java = no, maboss = no, mpbn = yes, pyboolnet = no.</li>
+          <li><strong>Later full-toolchain cross-check.</strong> A separate run did install Java, GINsim, bioLQM, and MaBoSS and matched published attractors and the 9 RA-dose scenarios. Optional NuSMV-based PyBoolNet commitment diagrams remain uninstalled.</li>
+          <li><strong>Cross-scale calibration.</strong> The Boltzmann folding-fraction-to-transition-rate mapping is a physically motivated bridge (matching <code>features/metabolic.py</code>), not yet calibrated against measured EZH2 mutant degradation kinetics. The ddG sweep uses a hypothetical EZH2 mutation, not a measured clinical variant.</li>
+          <li><strong>Single-mutant exact-match flags.</strong> The scan lists Exact match: NO against the published Cell 30 lists because of the 2 reporter-node hits described above.</li>
+          <li><strong>Uncertainty is wide and uncalibrated.</strong> The rate-ensemble P(prolif) of 0.1863 ± 0.2001 has a 95% CI of [0.0025, 0.6438]. The attached uncertainty signals are marked <code>calibrated: false</code>.</li>
+          <li><strong>Research model, not a clinical recommendation.</strong> These are in-silico reproductions of a published logical model. They are not patient-level predictions and not treatment advice.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section reveal" id="pilot" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <p class="kicker"><span class="kicker-num">05</span> / Paid pilot</p>
+        <h2 id="pilot-title">A 2–4 week paid pilot</h2>
+        <hr class="rule">
+        <p>A short paid engagement to take one oncology resistance or combination-ranking question through the same Fabricabio path used here: published or partner model, genetic background, dose and perturbation scenarios, attractor and stochastic readouts, and a written report with the same kind of caveats.</p>
+        <ol class="timeline">
+          <li>
+            <h3>Week 1 · Scope and provenance</h3>
+            <p>Agree the disease background, drug doses, and candidate interventions. Import the published model or partner SBML-qual / GINsim files, record hashes and citations, and freeze the question the ranking must answer.</p>
+          </li>
+          <li>
+            <h3>Week 2 · Reproduce and perturb</h3>
+            <p>Reproduce published attractors and dose scenarios where a reference exists. Run knock-outs, overexpression, and the combination conditions the partner cares about. Flag reporter-node clamps and other modelling artefacts instead of silently counting them as hits.</p>
+          </li>
+          <li>
+            <h3>Weeks 3–4 · Uncertainty and handoff</h3>
+            <p>Attach update-scheme checks and rate-ensemble uncertainty. If the partner has molecular ddG or activity inputs, run the cross-scale bridge and state that it is uncalibrated unless measured kinetics are supplied. Deliver tables, source files, and a walkthrough call.</p>
+          </li>
+        </ol>
+        <p class="intro-note">Scope, price, and data-sharing terms are set on the call. This page does not quote a fee.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="invite">
+          <div class="invite-inner">
+            <p class="kicker"><span class="kicker-num">06</span> / Contact</p>
+            <h2 id="contact-title">Discuss a resistance-ranking pilot</h2>
+            <hr class="rule">
+            <p>If you work on oncology drug resistance, combination ranking, or logical models of cell fate, book a call or write. The Fabricabio source and validation files are public.</p>
+            <div class="cta-actions">
+              <a class="btn btn-primary" data-slot="bookingUrl" data-slot-type="booking" href="https://calendly.com/dianikaream/new-meeting" target="_blank" rel="noopener">Book a call</a>
+              <a class="btn btn-ghost" href="mailto:dianikaream@gmail.com">Email dianikaream@gmail.com</a>
+            </div>
+            <ul class="cta-links">
+              <li><a href="https://github.com/dianikaream/fabricabio">Fabricabio on GitHub</a></li>
+              <li><a href="/">Back to Dianitech home</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">Dianitech, Inc.</p>
+          <p class="footer-meta">Early-stage research company</p>
+        </div>
+        <ul class="footer-links">
+          <li>Home: <a href="/">diani.tech</a></li>
+          <li>GitHub: <span data-slot="githubUrl" data-slot-type="link" data-slot-label="GitHub">GitHub</span></li>
+          <li>Fabricabio: <span data-slot="fabricabioUrl" data-slot-type="link" data-slot-label="Fabricabio">Fabricabio</span></li>
+          <li>Email: <span data-slot="contactEmail" data-slot-type="email">dianikaream@gmail.com</span></li>
+        </ul>
+      </div>
+      <p class="disclaimer">In-silico reproduction of a published logical model. Not clinical advice. Dianitech is an early-stage company.</p>
+      <p class="domain">GitHub Pages: <span data-slot="domain">https://diani.tech/</span></p>
+      <a class="to-top" href="#hero">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

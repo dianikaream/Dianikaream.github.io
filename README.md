@@ -4,6 +4,8 @@ A one-page marketing site for Dianitech, Inc. It is plain HTML, CSS, and JavaScr
 
 The page is written like a short research proposal: cover, executive summary, the problem, fusion first, technology pillars, a phased roadmap with no dates, why now, the founder, a research-partnership invitation, and contact.
 
+The oncology case study is a second static page: [`case-studies/apl-drug-resistance.html`](case-studies/apl-drug-resistance.html). It reports Fabricabio’s published APL / EZH2 validation numbers and links back to this home page.
+
 ## Preview locally
 
 From this folder, double-click `index.html`, or open it from a browser with File → Open.
@@ -28,6 +30,7 @@ Styles, scripts, and images use relative paths, so the page works from `file://`
 | Book a call | `bookingUrl` | https://calendly.com/dianikaream/new-meeting |
 | GitHub profile | `githubUrl` | https://github.com/dianikaream |
 | Fabricabio | `fabricabioUrl` | https://github.com/dianikaream/fabricabio |
+| APL case study | (page link) | `case-studies/apl-drug-resistance.html` |
 | Public address | `domain` | https://diani.tech/ |
 
 The custom domain is `diani.tech`. The footer shows that public address. Every Book a call control uses `bookingUrl` and opens it in a new tab.
@@ -51,7 +54,7 @@ Cloudflare Pages is another free host if you prefer it: connect the repository, 
 
 ## What the page deliberately does not claim
 
-Dianitech is early stage. The copy does not invent traction, partners, funding, teammates, metrics, or experimental results. The roadmap is phases, not dates. Terraforming, the Alcubierre warp metric, and cryopreservation and revival appear only in the long-horizon item, as open research interests rather than planned deliverables.
+Dianitech is early stage. The home page does not invent traction, partners, funding, or teammates. The APL case study reports only the numbers, citations, and caveats in the public Fabricabio validation files. The roadmap is phases, not dates. Terraforming, the Alcubierre warp metric, and cryopreservation and revival appear only in the long-horizon item, as open research interests rather than planned deliverables.
 
 Colors and type are set at the top of `css/styles.css` (deep space background, plasma blue, violet, and orange). Headlines use Space Grotesk and body text uses Inter, both from Google Fonts. If that request is blocked, the page falls back to system fonts.
 

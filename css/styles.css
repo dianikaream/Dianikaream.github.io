@@ -154,6 +154,14 @@ main:focus {
   margin-inline: auto;
 }
 
+code {
+  font-family: ui-monospace, "Cascadia Code", "Liberation Mono", monospace;
+  font-size: 0.88em;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .ph {
   display: inline-block;
   font-family: ui-monospace, "Cascadia Code", "Liberation Mono", monospace;
@@ -424,6 +432,172 @@ body.nav-open .burger::after {
   font-weight: 400;
   letter-spacing: -0.035em;
   text-shadow: 0 2px 28px rgba(5, 6, 11, 0.75);
+}
+
+.hero-case {
+  min-height: 78vh;
+  min-height: 78svh;
+}
+
+.hero-case h1 {
+  max-width: 14em;
+}
+
+.page-case .section h2 {
+  max-width: 20em;
+}
+
+.subhead {
+  margin: 2.4rem 0 0.85rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+}
+
+.section .subhead + p,
+.section p + .table-wrap,
+.section .table-wrap + p,
+.section .table-wrap + .caveat,
+.section .caveat + .subhead,
+.section ul.plain-list + .subhead,
+.section p + ul.plain-list {
+  margin-top: 1rem;
+}
+
+.source-note,
+.section .source-note,
+.hash-list {
+  margin-top: 1.35rem;
+  max-width: 46rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  margin-top: 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(11, 16, 32, 0.9);
+}
+
+.data-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.data-table caption {
+  caption-side: top;
+  padding: 0.9rem 1rem 0.35rem;
+  text-align: left;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid rgba(232, 236, 245, 0.08);
+}
+
+.data-table thead th {
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table tbody th {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.data-table tbody tr:hover {
+  background: rgba(61, 214, 255, 0.05);
+}
+
+.plain-list {
+  max-width: 46rem;
+  padding-left: 1.2rem;
+}
+
+.plain-list li + li {
+  margin-top: 0.7rem;
+}
+
+.caveat {
+  margin-top: 1.25rem;
+  max-width: 46rem;
+  padding: 1.15rem 1.25rem 1.25rem;
+  border: 1px solid rgba(255, 138, 61, 0.45);
+  border-radius: 1rem;
+  background: rgba(255, 138, 61, 0.06);
+}
+
+.caveat h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  color: var(--orange);
+}
+
+.caveat p {
+  max-width: none;
+}
+
+.cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.25rem;
+  list-style: none;
+  margin: 1.35rem 0 0;
+  padding: 0;
+}
+
+.case-callout {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.35rem 1.4rem;
+  border: 1px solid rgba(61, 214, 255, 0.45);
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(61, 214, 255, 0.14), transparent 58%),
+    rgba(11, 16, 32, 0.94);
+}
+
+.case-callout h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.25rem;
+}
+
+.case-callout p {
+  max-width: 42rem;
+}
+
+.case-callout .hero-actions {
+  margin-top: 1.1rem;
+}
+
+.nav-link-case {
+  color: var(--text);
+  border: 1px solid rgba(61, 214, 255, 0.55);
+  border-radius: 999px;
+  padding: 0 0.7rem;
+  background: rgba(61, 214, 255, 0.1);
+}
+
+.nav-link-case:hover {
+  color: var(--bg);
+  background: var(--blue);
+  border-color: var(--blue);
 }
 
 .lede {
@@ -1182,6 +1356,11 @@ address.contact-block {
     min-height: 3.1rem;
     border-bottom: 1px solid rgba(232, 236, 245, 0.08);
   }
+
+  .nav-link-case {
+    margin: 0.45rem 0 0.2rem;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 800px) {
@@ -1245,7 +1424,10 @@ address.contact-block {
   .invite,
   .tag,
   .who li,
-  .principles li {
+  .principles li,
+  .table-wrap,
+  .caveat,
+  .case-callout {
     border: 1px solid ButtonText;
   }
 }
@@ -1267,7 +1449,10 @@ address.contact-block {
   .invite,
   .site-footer,
   .principles li,
-  .who li {
+  .who li,
+  .table-wrap,
+  .caveat,
+  .case-callout {
     background: #fff !important;
     color: #141820 !important;
     box-shadow: none !important;
