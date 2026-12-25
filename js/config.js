@@ -18,7 +18,6 @@ window.DIANITECH_CONFIG = {
   // Short public description. No performance claims or test results.
   mifConceptDescription: "The ignition concept is staged. Earlier stages are lower-cost development steps, for design, modeling, and tests. Stage 3 is the most feasible path toward ignition, and building that stage would require major capital investment, on the order of billions of dollars.",
 
-  // Named only. The page does not describe what Fabricabio is.
   fabricabioUrl: "https://github.com/dianikaream/fabricabio",
 
   githubUrl: "https://github.com/dianikaream",
