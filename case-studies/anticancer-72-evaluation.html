@@ -66,11 +66,9 @@
     .sort-button:hover, .ranking-table th[aria-sort="ascending"] .sort-button, .ranking-table th[aria-sort="descending"] .sort-button { color: var(--blue); }
     .sort-button:focus-visible, .ranking-wrap:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
     .ranking-table .sort-icon { margin-left: 0.2rem; white-space: nowrap; }
-    .sort-icon::after { content: "↕"; opacity: 0.6; }
-    th[aria-sort="ascending"] .ranking-table .sort-icon { margin-left: 0.2rem; white-space: nowrap; }
-    .sort-icon::after { content: "↑"; opacity: 1; }
-    th[aria-sort="descending"] .ranking-table .sort-icon { margin-left: 0.2rem; white-space: nowrap; }
-    .sort-icon::after { content: "↓"; opacity: 1; }
+    .ranking-table .sort-icon::after { content: "↕"; opacity: 0.6; }
+    .ranking-table th[aria-sort="ascending"] .sort-icon::after { content: "↑"; opacity: 1; }
+    .ranking-table th[aria-sort="descending"] .sort-icon::after { content: "↓"; opacity: 1; }
     .ranking-tier { font-weight: 500; }
     .ranking-tier-1 { color: #3dd6ff; }
     .ranking-tier-2 { color: #b39cff; }
